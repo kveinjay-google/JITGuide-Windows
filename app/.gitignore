@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.mobiledevicepairing
+*.pem
+*.p12
+.env

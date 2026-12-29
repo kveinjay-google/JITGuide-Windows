@@ -1,0 +1,30 @@
+[package]
+name="jitguide-jitserver-engine"
+version="0.3.0"
+edition="2024"
+license="AGPL-3.0"
+[dependencies]
+anyhow = "1"
+futures = "0.3"
+idevice = { version = "0.1.68", default-features = false, features = [
+  "ring",
+  "core_device",
+  "core_device_proxy",
+  "cryptexd",
+  "debug_proxy",
+  "dvt",
+  "installation_proxy",
+  "mobile_image_mounter",
+  "rsd",
+  "tss",
+  "tunnel_tcp_stack",
+  "usbmuxd",
+] }
+plist = "1.9"
+rquickjs = "0.12"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+tokio = { version = "1.52", features = ["full"] }
+
+serde_json="1"
+[profile.release]
+opt-level=2

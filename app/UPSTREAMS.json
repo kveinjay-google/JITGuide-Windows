@@ -1,0 +1,39 @@
+{
+  "primary": {
+    "repository": "https://github.com/CelloSerenity/JITserver",
+    "commit": "1b98ec4ebdcae67bfe2a4c33e14ca8a723efc991",
+    "version": "1.2.0",
+    "license_notice": "AGPL-3.0 for non-commercial use; commercial use requires written explicit license from CelloSerenity. Preserve upstream README and source.",
+    "changes": [
+      "Headless JSON bridge inside Chinese Qt wizard",
+      "USB-only selected-device transport",
+      "App entitlement and script checks",
+      "Mandatory stop reply, JIT memory preparation and confirmed detach",
+      "Cancellation with owned Windows job and bounded script time",
+      "Variable-width RSP packet boundaries",
+      "Skip existing DDI downloads",
+      "Supported idevice ring TLS feature instead of aws-lc build dependency"
+    ],
+    "source_files": [
+      "src/device.rs",
+      "src/scripts.rs",
+      "scripts/*"
+    ]
+  },
+  "support_dependency": {
+    "repository": "https://github.com/doronz88/pymobiledevice3",
+    "version": "11.70.0",
+    "license": "GPL-3.0",
+    "role": "USB discovery, pairing, device info, developer mode and legacy iOS path"
+  },
+  "references": [
+    {
+      "repository": "https://github.com/nythepegasus/SideJITServer",
+      "role": "historical protocol reference"
+    },
+    {
+      "repository": "https://github.com/StikDebug/StikDebug",
+      "role": "Compatibility reference; JIT scripts are included via upstream JITserver source, not a required phone companion"
+    }
+  ]
+}
