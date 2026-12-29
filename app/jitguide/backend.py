@@ -185,7 +185,7 @@ class BackendWorker(QObject):
         for name,folder in {'HOME':'home','USERPROFILE':'home','TEMP':'temp','TMP':'temp','APPDATA':'appdata','LOCALAPPDATA':'localappdata'}.items():env.insert(name,str(home/folder))
         env.insert('PYTHONUTF8','1')
         self._process.setProgram(python)
-        self._process.setArguments(["-u", "-m", "jitguide.worker"])
+        self._process.setArguments(["-B", "-X", "utf8", "-u", "-m", "jitguide.worker"])
         self._process.setProcessEnvironment(env)
         self._process.setWorkingDirectory(app_root)
         self._process.start()

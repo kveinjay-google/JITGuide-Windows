@@ -86,6 +86,7 @@ def main() -> int:
         is_demo=is_demo,
         demo_state=demo_state,
         logger=logger,
+        automatic=True,
     )
     window.show()
 

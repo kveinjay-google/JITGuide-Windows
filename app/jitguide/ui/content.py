@@ -33,11 +33,11 @@ class Step1Env(StepPage):
     action_install_driver=Signal()
 
     def __init__(self, state: WizardState, parent=None):
-        super().__init__(1, "环境检测", parent)
+        super().__init__(1, "准备开启 JIT", parent)
         self._state = state
         self.set_description(
-            "启动时自动检查 Apple 驱动和设备服务。"
-            "缺少组件时自动进入官方安装流程，完成后重新检测。"
+            "用 USB 数据线连接并解锁 iPhone 或 iPad。轻启会检查电脑环境、设备信任和开发者模式，"
+            "准备好后由你选择应用并确认开启。"
         )
 
         self._status_card, self._status_layout = make_status_card()
@@ -45,7 +45,7 @@ class Step1Env(StepPage):
         self._status_layout.addWidget(self._status_text)
         self.add_widget(self._status_card)
 
-        self._btn = make_primary_button("开始检测")
+        self._btn = make_primary_button("检查电脑环境")
         self._btn.clicked.connect(self.action_ping)
         self.add_widget(self._btn)
         self._component_line=make_label('正在检查 Apple 驱动…',size=13,color=TEXT_SECONDARY);self.add_widget(self._component_line)
@@ -396,9 +396,7 @@ class Step6App(StepPage):
         super().__init__(6, "选择 App", parent)
         self._state = state
         self.set_description(
-            "获取设备上已安装的应用列表。"
-            "「可调试」表示允许调试，应用本身仍须支持 JIT；"
-            "「不可调试」或「未知」的应用不能直接用于授权。"
+            "只有标为「可调试」的应用可以选择。是否支持 JIT，请以应用开发者的说明为准。"
         )
 
         self._search = make_search_field("搜索应用名称或 Bundle ID…")
@@ -436,6 +434,7 @@ class Step6App(StepPage):
 
     def refresh(self) -> None:
         apps = self._state.app_list
+        self._btn.setText("刷新应用列表" if apps else "获取应用列表")
         sel = self._state.selected_app
         signature = (sel.bundle_id if sel else None,
                      tuple((a.bundle_id, a.display_name, a.version, a.debuggable) for a in apps))
@@ -492,11 +491,10 @@ class Step7Execute(StepPage):
     action_execute = Signal()
 
     def __init__(self, state: WizardState, parent=None):
-        super().__init__(7, "执行", parent)
+        super().__init__(7, "确认应用和适配方案", parent)
         self._state = state
         self.set_description(
-            "对选中的应用执行 JIT 调试授权。"
-            "授权完成后，需要在目标 App 中确认 JIT 功能正常。"
+            "点击「执行 JIT」后，轻启会尝试启动所选应用并完成调试授权。"
         )
 
         # App info
@@ -507,7 +505,7 @@ class Step7Execute(StepPage):
         for title,value in [('自动匹配 JITserver 脚本（推荐）','auto'),('Universal：App 已适配通用脚本','universal'),('Legacy：UTM / DolphiniOS 等','legacy'),('Geode 专用脚本','geode'),('maciOS 专用脚本','macios')]:self._script_choice.addItem(title,value)
         self.add_widget(self._script_choice)
         self._script_app=''
-        self.add_widget(make_label('首次执行会启动所选 App。手动脚本仅适用于已确认兼容的 App；执行成功后仍需在 App 内验证。',size=12,color=TEXT_SECONDARY))
+        self.add_widget(make_label('建议保留自动匹配。仅在应用开发者明确指定脚本时手动切换。',size=13,color=TEXT_SECONDARY))
 
         self._status_card, self._status_layout = make_status_card()
         self._status_text = make_label("尚未执行", color=TEXT_SECONDARY)
@@ -520,8 +518,7 @@ class Step7Execute(StepPage):
 
         # Note about hardware verification
         self._note = make_label(
-            "请在目标 App 中查看 JIT 指示或实际运行效果。"
-            "本工具检查调试授权结果，不会把它当作 App 内实际运行已验证。",
+            "调试授权完成后，请在目标应用内确认 JIT 是否生效。完全退出应用后可能需要重新授权。",
             color=WARNING, size=12)
         self.add_widget(self._note)
         self.add_stretch()

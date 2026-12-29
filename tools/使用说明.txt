@@ -1,0 +1,27 @@
+﻿JIT 轻启    /    Windows x64    /    v0.4.0
+
+开始使用
+  1. 完整解压到可写的本地短路径，例如 C:\Apps。不要在压缩包内直接运行。
+  2. 双击 JIT轻启.exe。请保留同目录下的 app、bin 和 venv 文件夹。
+  3. 用 USB 数据线连接并解锁 iPhone 或 iPad，只在自己的电脑上确认信任。
+  4. 按向导完成开发者模式和镜像准备。选择允许调试、支持 JIT 的应用。
+  5. 核对适配方案，点击「执行 JIT」。在目标应用内确认实际效果。
+
+需要准备
+  已内置 Python、Qt 和原生核心，无需另装开发工具。电脑仍需 Apple 设备驱动。
+  缺少驱动时会尝试通过 WinGet 安装 Apple Devices。首次获取驱动或镜像需要联网。
+  此版本未做代码签名。请从项目的 GitHub Releases 下载并核对 SHA256SUMS.txt。
+
+演示与隐私
+  关闭助手后，在此目录的 PowerShell 运行 .\JIT轻启.exe --demo 可预览界面。
+  首次运行会创建 data 文件夹。请勿分享运行后的目录、配对凭证或原始日志。
+  换电脑时请使用原始 ZIP。应用重启后可能需要重新授权。
+
+项目与许可
+  https://github.com/kveinjay-google/JITGuide-Windows/releases/tag/v0.4.0
+  Python 向导和原生核心源码随包提供。项目许可见 app\LICENSE 和
+  app\native\jitserver-engine\LICENSE。原生核心的来源、适用范围及上游声明
+  见同目录 UPSTREAM_README.md 和 UPSTREAM.json。
+  CPython 许可见 venv\Scripts\LICENSE.txt。第三方 Python 包的元数据、许可
+  及版本信息位于 venv\Scripts\Lib\site-packages 下各包的 dist-info 目录。
+  PySide6 和 Qt 以动态库形式提供，来源 https://www.qt.io/qt-for-python 。

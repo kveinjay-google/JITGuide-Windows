@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from typing import Optional
+from pathlib import Path
 
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QHBoxLayout, QVBoxLayout,
@@ -10,8 +11,9 @@ from PySide6.QtWidgets import (
     QProgressBar, QScrollArea, QFileDialog, QMessageBox,
 )
 from PySide6.QtCore import Qt, Signal, QTimer
-from PySide6.QtGui import QFont
+from PySide6.QtGui import QFont, QIcon
 
+from jitguide import __version__
 from jitguide.diagnostics import DiagnosticLogger, redact_dict
 from jitguide.demo import DemoAppState
 from jitguide.models import DeviceInfo
@@ -74,7 +76,7 @@ class MainWindow(QMainWindow):
     # ── UI setup ────────────────────────────────────────────────
 
     def _setup_ui(self) -> None:
-        self.setWindowTitle("JIT 轻启 · iOS 设备助手")
+        self.setWindowTitle(f"JIT 轻启 {__version__}  ·  iPhone 与 iPad 调试助手")
         self.resize(1000, 740)
         self.setMinimumSize(1000, 720)
 
@@ -95,8 +97,14 @@ class MainWindow(QMainWindow):
         nav_layout.setContentsMargins(12, 16, 12, 16)
         nav_layout.setSpacing(4)
 
-        brand=make_label("JIT 轻启",bold=True,size=23);nav_layout.addWidget(brand)
-        nav_layout.addWidget(make_label("iOS 设备助手 · 0.4 · JITserver",color=TEXT_SECONDARY,size=11))
+        brand = QHBoxLayout()
+        brand.setContentsMargins(6, 4, 0, 0)
+        logo = QLabel()
+        logo.setPixmap(QIcon(str(Path(__file__).parents[1] / "icon.svg")).pixmap(37, 37))
+        brand.addWidget(logo)
+        brand.addWidget(make_label("JIT 轻启", bold=True, size=22), 1)
+        nav_layout.addLayout(brand)
+        nav_layout.addWidget(make_label("  iPhone 与 iPad 调试助手", color=TEXT_SECONDARY, size=12))
         nav_layout.addSpacing(20)
         self._nav_buttons: list = []
         for step_id, label in STEP_LABELS:
@@ -115,6 +123,7 @@ class MainWindow(QMainWindow):
             self._nav_buttons.append(btn)
 
         nav_layout.addStretch()
+        nav_layout.addWidget(make_label(f"  Windows  ·  v{__version__}", color=TEXT_SECONDARY, size=12))
         layout.addWidget(nav_frame)
 
         # ── Right content ──
